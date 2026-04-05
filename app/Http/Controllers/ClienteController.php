@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreClienteRequest;
 use App\Models\ActividadEconomica;
 use App\Models\Cliente;
 use App\Models\Departamento;
@@ -46,9 +47,14 @@ class ClienteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreClienteRequest $request)
     {
-        //
+        $datosValidados = $request->validated();
+
+        Cliente::create($datosValidados);
+
+        return redirect()->route('clientes.index')
+                         ->with('success', 'Cliente registrado correctamente.');
     }
 
     /**

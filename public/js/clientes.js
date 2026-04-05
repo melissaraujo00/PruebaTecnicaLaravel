@@ -42,6 +42,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 formCrearCliente.reset();
             });
         }
+        let esCargaInicial = true;
 
         selectTipoCliente.addEventListener('change', function() {
             const tipo = this.value;
@@ -77,14 +78,18 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
             });
 
-            const selectDoc = document.getElementById('cod_tipo_documento');
-            if(tipo === "1" && selectDoc) selectDoc.value = "2";
-            if(tipo === "2" && selectDoc) selectDoc.value = "1";
-            if(tipo === "3" && selectDoc) selectDoc.value = "3";
+            if (!esCargaInicial) {
+                const selectDoc = document.getElementById('cod_tipo_documento');
+                if (tipo === "1" && selectDoc) selectDoc.value = "2";
+                if (tipo === "2" && selectDoc) selectDoc.value = "1";
+                if (tipo === "3" && selectDoc) selectDoc.value = "3";
+            }
         });
 
-        if (selectTipoCliente && selectTipoCliente.value !== "") {
+       if (selectTipoCliente && selectTipoCliente.value !== "") {
+            esCargaInicial = true;
             selectTipoCliente.dispatchEvent(new Event('change'));
+            esCargaInicial = false;
         }
     }
 
@@ -142,4 +147,48 @@ if (selectDepartamento && selectMunicipio) {
             });
         }
     });
+
+
+
+    const inputDuiNit = document.getElementById('dui_nit');
+    const selectDocumento = document.getElementById('cod_tipo_documento');
+    let mascaraDocumento = null;
+
+    if (inputDuiNit && typeof IMask !== 'undefined') {
+        mascaraDocumento = IMask(inputDuiNit, {
+            mask: /^[a-zA-Z0-9\-]*$/
+        });
+
+        function actualizarMascara() {
+            const tipoDoc = selectDocumento.value;
+            inputDuiNit.value = '';
+
+            switch (tipoDoc) {
+                case '2':
+                    mascaraDocumento.updateOptions({ mask: '00000000-0' });
+                    break;
+                case '1':
+                    mascaraDocumento.updateOptions({ mask: '0000-000000-000-0' });
+                    break;
+                case '3':
+                    mascaraDocumento.updateOptions({ mask: '000000000' });
+                    break;
+                case '4':
+                    mascaraDocumento.updateOptions({ mask: /^[a-zA-Z0-9\-]*$/ });
+                    break;
+                default:
+                    mascaraDocumento.updateOptions({ mask: '00000000-0' });
+                    break;
+
+
+            }
+            mascaraDocumento.updateValue();
+        }
+
+        selectDocumento.addEventListener('change', actualizarMascara);
+
+        if (selectDocumento.value) {
+            actualizarMascara();
+        }
+    }
 });

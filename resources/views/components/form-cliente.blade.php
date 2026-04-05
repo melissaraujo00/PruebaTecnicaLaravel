@@ -48,7 +48,7 @@
                 <div class="col-md-4 mb-3 campo-dinamico" id="col_documento">
                     <label class="form-label">Tipo de Documento</label>
                     <select name="cod_tipo_documento" id="cod_tipo_documento" class="form-select input-dinamico">
-                        <option value="">Seleccione...</option>
+                        <option value="" disabled {{ !$isEdit ? 'selected' : '' }}>Seleccione...</option>
                         @foreach($tiposDocumento as $td)
                             <option value="{{ $td->id_tipo_documento }}" {{ ($isEdit && $clienteEdit->cod_tipo_documento == $td->id_tipo_documento) ? 'selected' : '' }}>
                                 {{ $td->tipo_documento }}
@@ -69,7 +69,7 @@
 
                 <div class="col-md-6 mb-3 campo-dinamico" id="col_nombre">
                     <label class="form-label">Nombre / Razón Social</label>
-                    <input type="text" name="nombre" id="nombre" class="form-control input-dinamico" value="{{ $isEdit ? $clienteEdit->nombre : '' }}">
+                    <input type="text" name="nombre" id="nombre" class="form-control input-dinamico" value="{{ old('nombre', $isEdit ? $clienteEdit->nombre : '') }}">
                 </div>
 
                 <div class="col-md-6 mb-3 campo-dinamico" id="col_nombre_comercial">
