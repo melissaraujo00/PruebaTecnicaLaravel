@@ -15,9 +15,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::redirect('/', '/clientes');
 Route::resource('clientes', ClienteController::class);
 Route::get('/municipios/departamento/{id}', [MunicipioController::class, 'getMunicipiosPorDepartamento'])
     ->name('municipios.por.departamento');
