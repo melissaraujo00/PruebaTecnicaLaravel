@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\MunicipioController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,3 +19,5 @@ Route::get('/', function () {
     return view('welcome');
 });
 Route::resource('clientes', ClienteController::class);
+Route::get('/municipios/departamento/{id}', [MunicipioController::class, 'getMunicipiosPorDepartamento'])
+    ->name('municipios.por.departamento');
