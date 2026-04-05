@@ -38,7 +38,7 @@
         :clienteEdit="$cliente_edit ?? null"
     />
 
-    <x-table-clientes :clientes="$clientes" />
+    <x-table-clientes :clientes="$clientes" :buscar="$buscar ?? ''" />
 @endsection
 
 @push('scripts')

@@ -1,9 +1,10 @@
 document.addEventListener("DOMContentLoaded", function() {
-
+    const divDatos = document.getElementById('datosServidor');
     const btnNuevoCliente = document.getElementById('btnNuevoCliente');
     const contenedorFormulario = document.getElementById('contenedorFormulario');
     const btnCerrarFormulario = document.getElementById('btnCerrarFormulario');
     const formCrearCliente = document.getElementById('formCrearCliente');
+    window.todosLosMunicipios = divDatos && divDatos.dataset.municipios ? JSON.parse(divDatos.dataset.municipios) : [];
 
     if (btnNuevoCliente && contenedorFormulario) {
 

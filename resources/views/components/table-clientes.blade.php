@@ -1,6 +1,19 @@
-@props(['clientes'])
+@props(['clientes', 'buscar' => ''])
 
 <div class="table-responsive bg-white p-3 shadow-sm rounded">
+
+    <div class="row mb-3">
+        <div class="col-md-6 col-lg-4">
+            <form action="{{ route('clientes.index') }}" method="GET" class="d-flex">
+                <input type="text" name="buscar" class="form-control me-2" placeholder="Buscar por nombre o documento..." value="{{ $buscar }}">
+                <button type="submit" class="btn btn-outline-secondary">Buscar</button>
+                @if($buscar)
+                    <a href="{{ route('clientes.index') }}" class="btn btn-link text-danger ms-2 text-decoration-none">Limpiar</a>
+                @endif
+            </form>
+        </div>
+    </div>
+
     <table class="table table-hover align-middle">
         <thead class="table-light">
             <tr>
@@ -11,7 +24,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($clientes as $c)
+            @forelse($clientes as $c)
                 <tr>
                     <td>{{ $c->dui_nit }}</td>
                     <td>{{ $c->nombre }}</td>
@@ -32,7 +45,15 @@
                         </form>
                     </td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">No se encontraron clientes</td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
+
+    <div class="d-flex justify-content-end mt-3">
+        {{ $clientes->links() }}
+    </div>
 </div>

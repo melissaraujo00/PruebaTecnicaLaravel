@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreClienteRequest;
+use App\Http\Requests\UpdateClienteRequest;
 use App\Models\ActividadEconomica;
 use App\Models\Cliente;
 use App\Models\Departamento;
@@ -10,15 +11,24 @@ use App\Models\Municipio;
 use App\Models\TipoContribuyente;
 use App\Models\TipoDocumento;
 use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
 
 class ClienteController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $clientes = Cliente::with(['departamento', 'municipio', 'tipoDocumento', 'tipoContribuyente'])->get();
+        $buscar = $request->input('buscar');
+
+        $clientes = Cliente::with(['departamento', 'municipio', 'tipoDocumento', 'tipoContribuyente'])
+            ->when($buscar, function ($query, $buscar) {
+                return $query->where('nombre', 'LIKE', "%{$buscar}%")
+                             ->orWhere('dui_nit', 'LIKE', "%{$buscar}%");
+            })
+            ->paginate(10)
+            ->appends(['buscar' => $buscar]);
 
         $departamentos = Departamento::where('estado', '1')->orderBy('departamento')->get();
         $municipios = Municipio::orderBy('municipio')->get();
@@ -32,7 +42,8 @@ class ClienteController extends Controller
             'municipios',
             'tiposDocumento',
             'tiposContribuyente',
-            'actividades'
+            'actividades',
+            'buscar' 
         ));
     }
 
@@ -70,15 +81,38 @@ class ClienteController extends Controller
      */
     public function edit(Cliente $cliente)
     {
-        //
+        $clientes = Cliente::with(['departamento', 'municipio', 'tipoDocumento', 'tipoContribuyente'])->get();
+
+        $departamentos = Departamento::where('estado', '1')->orderBy('departamento')->get();
+        $municipios = Municipio::orderBy('municipio')->get();
+        $tiposDocumento = TipoDocumento::where('estado', '1')->get();
+        $tiposContribuyente = TipoContribuyente::where('estado', '1')->get();
+        $actividades = ActividadEconomica::where('estado', '1')->orderBy('actividad_economica')->get();
+
+        $cliente_edit = $cliente;
+
+        return view('clientes.index', compact(
+            'clientes',
+            'departamentos',
+            'municipios',
+            'tiposDocumento',
+            'tiposContribuyente',
+            'actividades',
+            'cliente_edit'
+        ));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Cliente $cliente)
+    public function update(UpdateClienteRequest $request, Cliente $cliente)
     {
-        //
+        $datosValidados = $request->validated();
+
+        $cliente->update($datosValidados);
+
+        return redirect()->route('clientes.index')
+                         ->with('success', 'Cliente actualizado correctamente.');
     }
 
     /**
