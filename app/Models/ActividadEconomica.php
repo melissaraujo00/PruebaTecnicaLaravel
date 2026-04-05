@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ActividadEconomica extends Model
 {
@@ -18,4 +19,9 @@ class ActividadEconomica extends Model
         'cod_actividad_economica',
         'estado',
     ];
+
+     public function clientes(): HasMany
+    {
+        return $this->hasMany(Cliente::class, 'cod_actividad_economica', 'id_actividad_economica');
+    }
 }

@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\ActividadEconomica;
+use App\Models\Cliente;
+use App\Models\Departamento;
+use App\Models\Municipio;
+use App\Models\TipoContribuyente;
+use App\Models\TipoDocumento;
+use Illuminate\Http\Request;
+
+class ClienteController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $clientes = Cliente::with(['departamento', 'municipio', 'tipoDocumento', 'tipoContribuyente'])->get();
+
+        $departamentos = Departamento::where('estado', '1')->orderBy('departamento')->get();
+        $municipios = Municipio::orderBy('municipio')->get();
+        $tiposDocumento = TipoDocumento::where('estado', '1')->get();
+        $tiposContribuyente = TipoContribuyente::where('estado', '1')->get();
+        $actividades = ActividadEconomica::where('estado', '1')->orderBy('actividad_economica')->get();
+
+        return view('clientes.index', compact(
+            'clientes',
+            'departamentos',
+            'municipios',
+            'tiposDocumento',
+            'tiposContribuyente',
+            'actividades'
+        ));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Cliente $cliente)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Cliente $cliente)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Cliente $cliente)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Cliente $cliente)
+    {
+        //
+    }
+}

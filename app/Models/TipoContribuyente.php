@@ -4,6 +4,7 @@ namespace App\Models;
 
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TipoContribuyente extends Model
 {
@@ -17,4 +18,10 @@ class TipoContribuyente extends Model
         'tipo_contribuyente',
         'estado',
     ];
+
+
+    public function clientes(): HasMany
+    {
+        return $this->hasMany(Cliente::class, 'fk_id_tipo_contribuyente', 'id_tipo_contribuyente');
+    }
 }

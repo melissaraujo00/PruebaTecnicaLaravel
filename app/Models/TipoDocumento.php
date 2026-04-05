@@ -4,6 +4,7 @@ namespace App\Models;
 
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TipoDocumento extends Model
 {
@@ -18,4 +19,9 @@ class TipoDocumento extends Model
         'cod_tipo_documento',
         'estado',
     ];
+
+    public function clientes(): HasMany
+    {
+        return $this->hasMany(Cliente::class, 'cod_tipo_documento', 'id_tipo_documento');
+    }
 }

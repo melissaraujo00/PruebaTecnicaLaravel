@@ -4,6 +4,7 @@ namespace App\Models;
 
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Municipio extends Model
 {
@@ -18,4 +19,10 @@ class Municipio extends Model
         'cod_mh_departamento',
         'estado',
     ];
+
+
+    public function clientes(): HasMany
+    {
+        return $this->hasMany(Cliente::class, 'cod_municipio', 'id_municipio');
+    }
 }
