@@ -66,7 +66,9 @@ class ClienteController extends Controller
      */
     public function show(Cliente $cliente)
     {
-        //
+        $cliente->load(['departamento', 'municipio', 'tipoDocumento', 'tipoContribuyente', 'actividadEconomica']);
+
+        return view('clientes.show', compact('cliente'));
     }
 
     /**
