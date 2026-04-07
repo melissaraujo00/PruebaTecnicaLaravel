@@ -43,6 +43,17 @@ document.addEventListener("DOMContentLoaded", function() {
                 formCrearCliente.reset();
             });
         }
+
+        // Edición sin hardcodear URLs
+        // Redirección al editar cliente
+document.querySelectorAll('.btn-editar-cliente').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        const url = this.dataset.url;
+        if (url) {
+            window.location.href = url;
+        }
+    });
+});
         let esCargaInicial = true;
 
         selectTipoCliente.addEventListener('change', function() {

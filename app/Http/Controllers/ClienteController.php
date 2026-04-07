@@ -11,24 +11,16 @@ use App\Models\Municipio;
 use App\Models\TipoContribuyente;
 use App\Models\TipoDocumento;
 use Illuminate\Http\Request;
-use Yajra\DataTables\Facades\DataTables;
+
 
 class ClienteController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index()
     {
-        $buscar = $request->input('buscar');
-
-        $clientes = Cliente::with(['departamento', 'municipio', 'tipoDocumento', 'tipoContribuyente'])
-            ->when($buscar, function ($query, $buscar) {
-                return $query->where('nombre', 'LIKE', "%{$buscar}%")
-                             ->orWhere('dui_nit', 'LIKE', "%{$buscar}%");
-            })
-            ->paginate(10)
-            ->appends(['buscar' => $buscar]);
+        $clientes = Cliente::with(['departamento', 'municipio', 'tipoDocumento', 'tipoContribuyente'])->get();
 
         $departamentos = Departamento::where('estado', '1')->orderBy('departamento')->get();
         $municipios = Municipio::orderBy('municipio')->get();
@@ -42,17 +34,18 @@ class ClienteController extends Controller
             'municipios',
             'tiposDocumento',
             'tiposContribuyente',
-            'actividades',
-            'buscar' 
+            'actividades'
         ));
     }
+
+
 
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        //
+        return redirect()->route('clientes.index');
     }
 
     /**
@@ -79,9 +72,10 @@ class ClienteController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Cliente $cliente)
+   public function edit(Cliente $cliente)
     {
-        $clientes = Cliente::with(['departamento', 'municipio', 'tipoDocumento', 'tipoContribuyente'])->get();
+        $clientes = Cliente::with(['departamento', 'municipio', 'tipoDocumento', 'tipoContribuyente'])
+            ->paginate(10);
 
         $departamentos = Departamento::where('estado', '1')->orderBy('departamento')->get();
         $municipios = Municipio::orderBy('municipio')->get();
@@ -101,7 +95,6 @@ class ClienteController extends Controller
             'cliente_edit'
         ));
     }
-
     /**
      * Update the specified resource in storage.
      */
