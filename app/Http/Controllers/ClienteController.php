@@ -18,9 +18,18 @@ class ClienteController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $clientes = Cliente::with(['departamento', 'municipio', 'tipoDocumento', 'tipoContribuyente'])->get();
+        $buscar = $request->input('buscar');
+    $perPage = $request->input('per_page', 10);
+
+    $clientes = Cliente::with(['departamento', 'municipio', 'tipoDocumento', 'tipoContribuyente'])
+        ->when($buscar, function ($query, $buscar) {
+            return $query->where('nombre', 'LIKE', "%{$buscar}%")
+                         ->orWhere('dui_nit', 'LIKE', "%{$buscar}%");
+        })
+        ->paginate($perPage)
+        ->appends(['buscar' => $buscar, 'per_page' => $perPage]);
 
         $departamentos = Departamento::where('estado', '1')->orderBy('departamento')->get();
         $municipios = Municipio::orderBy('municipio')->get();
